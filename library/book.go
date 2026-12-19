@@ -68,6 +68,16 @@ func (l *Library) ListAvailableBooks() []Book {
 	return available
 }
 
+func (l *Library) CountBorrowed() int {
+	count := 0
+	for _, book := range l.books {
+		if book.IsBorrowed {
+			count++
+		}
+	}
+	return count
+}
+
 func readLine(reader *bufio.Reader, prompt string) (string, error) {
 	fmt.Print(prompt)
 	text, err := reader.ReadString('\n')
@@ -84,6 +94,7 @@ func (l *Library) Run(reader *bufio.Reader) {
 		fmt.Println("2. Borrow")
 		fmt.Println("3. Return")
 		fmt.Println("4. List Available")
+		fmt.Println("5. Borrowed books")
 		fmt.Println("0. Back")
 
 		choice, err := readLine(reader, "> ")
@@ -154,7 +165,8 @@ func (l *Library) Run(reader *bufio.Reader) {
 			for _, b := range books {
 				fmt.Printf("[%s] %s — %s\n", b.ID, b.Title, b.Author)
 			}
-
+		case "5":
+			fmt.Printf("Borrowed books: %d\n", l.CountBorrowed())
 		case "0":
 			return
 
