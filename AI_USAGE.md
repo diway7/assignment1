@@ -1,6 +1,3 @@
-
----
-
 ### `AI_USAGE.md`
 
 ```markdown
